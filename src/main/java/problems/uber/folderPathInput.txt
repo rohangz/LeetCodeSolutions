@@ -1,0 +1,109 @@
+# Format (blank line between tests):
+#   test: <label>
+#   <id> | <name> | <subfolder ids, comma separated>     one line per folder
+#   target: <name>
+#   expected: <name, name, ...>                          leave empty when there is no path
+
+test: example from question
+0 | abc | 7, 3
+0 | xyz |
+3 | pqr |
+8 | def |
+7 | ijk | 9
+9 | lmn |
+target: lmn
+expected: abc, ijk, lmn
+
+test: direct child of root
+0 | abc | 7, 3
+0 | xyz |
+3 | pqr |
+7 | ijk |
+target: pqr
+expected: abc, pqr
+
+test: intermediate folder
+0 | abc | 7
+7 | ijk | 9
+9 | lmn |
+target: ijk
+expected: abc, ijk
+
+test: orphan folder
+0 | abc | 7
+7 | ijk |
+8 | def |
+target: def
+expected:
+
+test: name does not exist
+0 | abc | 7
+7 | ijk |
+target: missing
+expected:
+
+test: empty folder list
+target: missing
+expected:
+
+test: target under second root
+0 | root1 | 1
+0 | root2 | 2
+1 | a |
+2 | b | 3
+3 | c |
+target: c
+expected: root2, b, c
+
+test: children listed before parents
+3 | c |
+2 | b | 3
+1 | a | 2
+0 | root | 1
+target: c
+expected: root, a, b, c
+
+test: has a parent, but chain never reaches root
+0 | root | 1
+1 | a |
+5 | x | 6
+6 | y |
+target: y
+expected:
+
+test: no root folder at all
+1 | a | 2
+2 | b |
+target: b
+expected:
+
+test: several branches
+0 | root | 1, 2
+1 | a | 3, 4
+2 | b | 5
+3 | c |
+4 | d |
+5 | e |
+target: e
+expected: root, b, e
+
+test: duplicate names along the path (target name is unique)
+0 | src | 1
+1 | src | 2
+2 | main |
+target: main
+expected: src, src, main
+
+test: cycle detached from root (not in the question)
+0 | root |
+5 | x | 6
+6 | y | 5
+target: y
+expected:
+
+test: target is a root folder
+0 | abc | 7
+0 | xyz |
+7 | ijk |
+target: xyz
+expected: xyz
